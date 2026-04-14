@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ICS — Integration Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  /* ── Reset ── */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+  /* ── Page / Print Setup ── */
+  @page{
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+
+  html{font-size:10pt;}
+
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:#0f1117;
+    background:#fff;
+    line-height:1.55;
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  /* ── Screen preview wrapper ── */
+  .page-wrap{
+    max-width:794px;
+    margin:0 auto;
+    padding:32px 40px;
+    background:#fff;
+  }
+
+  /* ── Typography ── */
+  h1{font-size:22pt;font-weight:800;letter-spacing:-.04em;line-height:1.1;}
+  h2{font-size:13pt;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;}
+  h3{font-size:10.5pt;font-weight:700;letter-spacing:-.01em;margin-bottom:6px;}
+  p{font-size:9.5pt;color:#374151;line-height:1.65;}
+  strong{font-weight:700;color:#0f1117;}
+
+  /* ── Cover ── */
+  .cover{
+    background:linear-gradient(135deg,#1e1b4b 0%,#312e81 50%,#4c1d95 100%);
+    border-radius:12px;
+    padding:40px 44px;
+    margin-bottom:28px;
+    color:#fff;
+    page-break-inside:avoid;
+  }
+  .cover-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    color:rgba(255,255,255,.9);
+    font-size:8pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:4px 12px;border-radius:100px;margin-bottom:18px;
+  }
+  .cover h1{color:#fff;margin-bottom:10px;}
+  .cover-sub{font-size:11pt;color:rgba(255,255,255,.75);margin-bottom:28px;max-width:480px;line-height:1.6;}
+  .cover-meta{display:flex;gap:28px;flex-wrap:wrap;}
+  .cover-meta-item{font-size:8.5pt;color:rgba(255,255,255,.6);}
+  .cover-meta-item strong{color:#fff;display:block;font-size:10pt;margin-bottom:2px;}
+
+  /* ── Section divider ── */
+  .section{margin-bottom:24px;page-break-inside:avoid;}
+  .section-header{
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:12px;
+    padding-bottom:8px;
+    border-bottom:2px solid #e8eaed;
+  }
+  .section-num{
+    width:26px;height:26px;border-radius:7px;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;font-size:9pt;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .section-header h2{margin-bottom:0;color:#0f1117;}
+
+  /* ── Cards ── */
+  .card{
+    background:#f8f9fc;
+    border:1px solid #e8eaed;
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:10px;
+  }
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .card-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+
+  .card h3{color:#0f1117;margin-bottom:4px;}
+  .card p{font-size:9pt;color:#4b5563;}
+
+  /* Integration card */
+  .int-card{
+    background:#fff;
+    border:1px solid #e8eaed;
+    border-radius:10px;
+    padding:14px 16px;
+    display:flex;gap:13px;
+    align-items:flex-start;
+    margin-bottom:8px;
+  }
+  .int-icon{
+    width:36px;height:36px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .int-icon svg{width:18px;height:18px;}
+  .int-body{flex:1;}
+  .int-name{font-size:10pt;font-weight:700;color:#0f1117;margin-bottom:2px;}
+  .int-desc{font-size:8.5pt;color:#4b5563;line-height:1.55;}
+  .int-tag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:7.5pt;font-weight:700;margin-top:5px;}
+  .tag-free{background:#dcfce7;color:#166534;}
+  .tag-paid{background:#dbeafe;color:#1e40af;}
+  .tag-usage{background:#fef3c7;color:#92400e;}
+
+  /* Flow diagram */
+  .flow{
+    background:linear-gradient(135deg,#f5f3ff,#ede9fe);
+    border:1px solid #c4b5fd;
+    border-radius:10px;
+    padding:18px 20px;
+    margin-bottom:12px;
+  }
+  .flow-title{font-size:9pt;font-weight:700;color:#4c1d95;text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;}
+  .flow-steps{display:flex;flex-direction:column;gap:0;}
+  .flow-step{display:flex;gap:14px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(139,92,246,.15);}
+  .flow-step:last-child{border-bottom:none;}
+  .flow-step-dot{
+    width:24px;height:24px;border-radius:50%;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;font-size:8pt;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;margin-top:1px;
+  }
+  .flow-step-content{flex:1;}
+  .flow-step-title{font-size:9.5pt;font-weight:700;color:#0f1117;margin-bottom:2px;}
+  .flow-step-desc{font-size:8.5pt;color:#4b5563;line-height:1.5;}
+  .flow-arrow{text-align:center;color:#8b5cf6;font-size:14pt;line-height:1;padding:2px 0;}
+
+  /* Cost table */
+  .cost-table{width:100%;border-collapse:collapse;font-size:9pt;margin-bottom:12px;}
+  .cost-table thead tr{background:linear-gradient(135deg,#6366f1,#8b5cf6);}
+  .cost-table thead th{color:#fff;font-weight:700;padding:10px 14px;text-align:left;font-size:8.5pt;letter-spacing:.04em;}
+  .cost-table tbody tr:nth-child(even){background:#f8f9fc;}
+  .cost-table tbody tr:nth-child(odd){background:#fff;}
+  .cost-table tbody td{padding:9px 14px;border-bottom:1px solid #e8eaed;color:#374151;vertical-align:top;}
+  .cost-table tbody td:first-child{font-weight:600;color:#0f1117;}
+  .cost-table tfoot tr{background:#0f1117;}
+  .cost-table tfoot td{padding:10px 14px;color:#fff;font-weight:700;font-size:9.5pt;}
+  .green{color:#16a34a;font-weight:700;}
+  .indigo{color:#4f46e5;font-weight:700;}
+
+  /* Checklist */
+  .checklist{display:flex;flex-direction:column;gap:6px;}
+  .check-item{
+    display:flex;align-items:flex-start;gap:10px;
+    background:#fff;border:1px solid #e8eaed;
+    border-radius:8px;padding:10px 13px;
+  }
+  .check-box{
+    width:18px;height:18px;border-radius:5px;
+    border:2px solid #c4b5fd;background:#f5f3ff;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;margin-top:1px;
+  }
+  .check-box svg{width:10px;height:10px;color:#6366f1;}
+  .check-text{flex:1;}
+  .check-title{font-size:9.5pt;font-weight:700;color:#0f1117;}
+  .check-sub{font-size:8.5pt;color:#6b7280;margin-top:1px;}
+
+  /* Timeline */
+  .timeline{display:flex;flex-direction:column;gap:0;}
+  .tl-item{display:flex;gap:16px;align-items:flex-start;}
+  .tl-left{display:flex;flex-direction:column;align-items:center;width:32px;flex-shrink:0;}
+  .tl-dot{
+    width:32px;height:32px;border-radius:50%;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    color:#fff;font-size:8.5pt;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .tl-line{width:2px;background:#e8eaed;flex:1;min-height:20px;margin:3px 0;}
+  .tl-item:last-child .tl-line{display:none;}
+  .tl-content{flex:1;padding-bottom:16px;}
+  .tl-week{font-size:8.5pt;font-weight:700;color:#8b5cf6;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+  .tl-title{font-size:10pt;font-weight:700;color:#0f1117;margin-bottom:5px;}
+  .tl-tasks{display:flex;flex-direction:column;gap:3px;}
+  .tl-task{font-size:8.5pt;color:#4b5563;display:flex;align-items:center;gap:6px;}
+  .tl-task::before{content:'';width:5px;height:5px;border-radius:50%;background:#c4b5fd;flex-shrink:0;}
+
+  /* Highlight box */
+  .highlight{
+    background:linear-gradient(135deg,#f0fdf4,#dcfce7);
+    border:1.5px solid #86efac;
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .highlight h3{color:#166534;margin-bottom:4px;}
+  .highlight p{color:#14532d;font-size:9pt;}
+
+  .warning{
+    background:#fffbeb;
+    border:1.5px solid #fde68a;
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+  }
+  .warning h3{color:#92400e;margin-bottom:4px;}
+  .warning p{color:#78350f;font-size:9pt;}
+
+  /* Arch diagram */
+  .arch{
+    background:#0f1117;
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:12px;
+    font-family:'Courier New',monospace;
+    font-size:8pt;
+    color:#e2e8f0;
+    line-height:1.7;
+  }
+  .arch-comment{color:#6366f1;}
+  .arch-green{color:#4ade80;}
+  .arch-yellow{color:#fbbf24;}
+  .arch-blue{color:#60a5fa;}
+  .arch-purple{color:#a78bfa;}
+
+  /* Footer */
+  .doc-footer{
+    margin-top:32px;
+    padding-top:14px;
+    border-top:1px solid #e8eaed;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .doc-footer-left{font-size:8pt;color:#9ca3af;}
+  .doc-footer-right{font-size:8pt;color:#9ca3af;}
+
+  /* Page breaks */
+  .page-break{page-break-before:always;}
+  .no-break{page-break-inside:avoid;}
+
+  /* Print: hide screen-only elements */
+  @media print{
+    .page-wrap{padding:0;max-width:100%;}
+    body{background:#fff;}
+  }
+
+  /* Screen: add shadow for preview */
+  @media screen{
+    body{background:#f1f3f5;padding:32px 16px;}
+    .page-wrap{box-shadow:0 4px 40px rgba(0,0,0,.12);border-radius:4px;}
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- ══════════════════════════════════
+       COVER
+  ══════════════════════════════════ -->
+  <div class="cover">
+    <div class="cover-badge">Confidential · Internal Document</div>
+    <h1>ICS Integration Plan</h1>
+    <p class="cover-sub">A complete guide to every tool, connection, cost, and build step required to run the Inbound Conversion System end-to-end — from first lead to booked call.</p>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><strong>Document Type</strong>Technical Integration Plan</div>
+      <div class="cover-meta-item"><strong>Version</strong>1.0</div>
+      <div class="cover-meta-item"><strong>Date</strong>April 2025</div>
+      <div class="cover-meta-item"><strong>Prepared by</strong>ICS</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SECTION 1 — OVERVIEW
+  ══════════════════════════════════ -->
+  <div class="section no-break">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <h2>System Overview</h2>
+    </div>
+    <p style="margin-bottom:12px;">ICS operates across five layers. Each layer has a defined role, a set of tools, and connects to the layers above and below it. Nothing is redundant — every tool in this stack earns its place.</p>
+
+    <div class="arch">
+<span class="arch-comment">/* ── ICS SYSTEM ARCHITECTURE ── */</span>
+
+<span class="arch-yellow">[ LEAD SOURCES ]</span>
+  Instagram DMs  ·  WhatsApp  ·  Website Form  ·  Facebook Ads
+           │
+           ▼
+<span class="arch-blue">[ AUTOMATION LAYER ]  ←  Make (Integromat)</span>
+  Receives webhooks · Routes data · Controls follow-up timing
+           │
+           ▼
+<span class="arch-purple">[ AI ENGINE ]  ←  Claude API (Anthropic)</span>
+  Generates replies · Qualifies leads · Decides next action
+           │
+      ┌────┴────┐
+      ▼         ▼
+<span class="arch-green">[ BOOKING ]    [ DATABASE ]</span>
+  Calendly       Airtable
+      │               │
+      └────┬───────────┘
+           ▼
+<span class="arch-yellow">[ NOTIFICATIONS ]  ←  Twilio SMS + Email</span>
+  Client alerted on qualifications + bookings
+           │
+           ▼
+<span class="arch-blue">[ DASHBOARD ]  ←  ICS Client Portal</span>
+  Live view of all leads, pipeline, and performance
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SECTION 2 — THE 8 COMPONENTS
+  ══════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <h2>The 8 Components &amp; Their Integrations</h2>
+    </div>
+
+    <!-- 2.1 Lead Capture -->
+    <div class="no-break" style="margin-bottom:16px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.1 — Lead Capture &amp; Instant Response</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#fce7f3;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Manychat — Instagram DMs &amp; Facebook</div>
+          <div class="int-desc">Connects directly to your client's Instagram Business account. When a DM lands, Manychat fires a webhook to Make instantly. No Meta API setup required — Manychat handles all the complexity. Also covers Facebook Messenger and Facebook Lead Ads.</div>
+          <span class="int-tag tag-paid">From £12/mo</span>
+        </div>
+      </div>
+      <div class="int-card">
+        <div class="int-icon" style="background:#dcfce7;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Twilio — WhatsApp Business</div>
+          <div class="int-desc">Provides a WhatsApp Business API number for each client. Inbound WhatsApp messages hit a Twilio webhook, which routes straight into Make. Twilio also sends SMS alerts to the client when a lead qualifies or books a call.</div>
+          <span class="int-tag tag-usage">Pay per message ~£0.04/SMS</span>
+        </div>
+      </div>
+      <div class="int-card">
+        <div class="int-icon" style="background:#dbeafe;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Make Webhook — Website Forms &amp; Paid Ads</div>
+          <div class="int-desc">Every client gets a unique Make webhook URL. Their website contact form, Tally form, or Typeform submission posts directly to it. Facebook and TikTok ad lead forms can also be connected via Make's native integrations.</div>
+          <span class="int-tag tag-free">Included in Make plan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.2 Qualification -->
+    <div class="no-break" style="margin-bottom:16px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.2 — Qualification System</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#f5f3ff;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Claude API — Anthropic</div>
+          <div class="int-desc">Claude assesses every lead against the client's qualification criteria (budget, intent, fit). It returns a structured JSON response telling Make whether the lead qualifies and what to do next. The system prompt is built during onboarding using the client's offer and audience details.</div>
+          <span class="int-tag tag-usage">~£0.01 per lead conversation</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.3 Conversion Journey -->
+    <div class="no-break" style="margin-bottom:16px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.3 — Conversion Journey</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#f5f3ff;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Claude API + Make Scenario Branching</div>
+          <div class="int-desc">Claude manages the entire conversation arc — opening, discovery questions, value building, and booking push. Make reads Claude's output flags and branches the workflow: continue conversation, send booking link, or trigger follow-up. The conversation path is defined once in the system prompt and runs automatically.</div>
+          <span class="int-tag tag-free">Included in Claude + Make plan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.4 Follow-Up -->
+    <div class="no-break" style="margin-bottom:16px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.4 — Follow-Up Automation</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#fef3c7;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Make — Time-Delayed Sequences</div>
+          <div class="int-desc">Make monitors every lead in Airtable. If a lead has had no reply for 24 hours, Make triggers Follow-up 1. After 48 hours with no reply, Follow-up 2. After 72 hours, Follow-up 3 (final). Each message is generated by Claude using the lead's name and original enquiry topic. Messages are sent back through the lead's original channel.</div>
+          <span class="int-tag tag-free">Included in Make plan</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.5 Booking -->
+    <div class="no-break" style="margin-bottom:16px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.5 — Booking Integration</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#dcfce7;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Calendly — Calendar &amp; Booking</div>
+          <div class="int-desc">When Claude determines a lead is ready to book, Make sends their Calendly link inside the conversation. When the lead books, Calendly fires a webhook to Make. Make then updates the lead stage in Airtable to "Booked", sends the lead a confirmation message, and fires an SMS alert to the client via Twilio.</div>
+          <span class="int-tag tag-free">Free tier available · £8/mo for Teams</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.6 Sales Support -->
+    <div class="no-break" style="margin-bottom:16px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.6 — Sales Support Layer</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#f5f3ff;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Claude API — Persistent Context Across Conversation</div>
+          <div class="int-desc">Claude maintains full conversation history on every lead. It knows what was said, where the lead is in the journey, and what objections have been raised. The "sales support" aspect lives entirely in the system prompt — no additional tool required. Built once per client during setup.</div>
+          <span class="int-tag tag-usage">Included in Claude API usage</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.7 Dashboard -->
+    <div class="no-break" style="margin-bottom:16px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.7 — Performance Dashboard</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#dbeafe;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Airtable — Live Data Source for the Dashboard</div>
+          <div class="int-desc">Airtable stores every lead record with full stage history, source, conversation log, and timestamps. Make writes to Airtable at every stage change. The ICS client dashboard reads from Airtable's API to display live metrics — total leads, qualified count, conversion rate, pipeline view, and individual lead activity.</div>
+          <span class="int-tag tag-free">Free tier · Up to 1,000 records per base</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2.8 Done For You -->
+    <div class="no-break" style="margin-bottom:8px;">
+      <h3 style="color:#6366f1;margin-bottom:8px;">2.8 — Done-For-You Setup &amp; Optimisation</h3>
+      <div class="int-card">
+        <div class="int-icon" style="background:#dcfce7;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="int-body">
+          <div class="int-name">Make Template System + ICS Onboarding Flow</div>
+          <div class="int-desc">One master Make scenario is built once and duplicated for every new client. The ICS onboarding form (3-step wizard) collects all the configuration needed — business name, offer, tone, channels, calendar link, qualification criteria. These inputs populate the Claude system prompt and configure the Make scenario. Setup time per new client: under 2 hours.</div>
+          <span class="int-tag tag-free">No additional tools required</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PAGE BREAK
+  ══════════════════════════════════ -->
+  <div class="page-break"></div>
+
+  <!-- ══════════════════════════════════
+       SECTION 3 — FULL LEAD FLOW
+  ══════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <h2>Complete Lead Flow — Step by Step</h2>
+    </div>
+
+    <div class="flow">
+      <div class="flow-title">From first message to booked call</div>
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-step-dot">1</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">Lead sends a message</div>
+            <div class="flow-step-desc">A prospect DMs on Instagram, sends a WhatsApp, submits a website form, or fills in a Facebook Lead Ad. The message hits the relevant channel (Manychat or Twilio) within seconds.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-dot">2</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">Make receives the webhook</div>
+            <div class="flow-step-desc">Manychat or Twilio fires a webhook to Make. Make extracts the lead's name, message, channel, and timestamp. A new record is created in Airtable with stage set to "New".</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-dot">3</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">Claude generates the opening reply</div>
+            <div class="flow-step-desc">Make calls the Claude API with the client's system prompt + the lead's message. Claude returns a natural, personalised reply in the client's brand voice. Make sends it back through the original channel within 30–60 seconds.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-dot">4</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">Conversation continues</div>
+            <div class="flow-step-desc">Every reply from the lead triggers a new webhook → Make → Claude cycle. The full conversation history is passed to Claude each time so it maintains context. Airtable stage updates to "In Conversation". Claude guides the lead through the discovery and qualification sequence.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-dot">5</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">Qualification check</div>
+            <div class="flow-step-desc">Claude outputs a JSON flag when it determines the lead is qualified: {"qualified": true, "reason": "Has budget, clear intent, good fit"}. Make reads this flag. If qualified: Airtable updates to "Qualified", Twilio SMS fires to client — "New qualified lead: [Name] via [Channel]".</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-dot">6</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">Booking link sent</div>
+            <div class="flow-step-desc">Claude sends the client's Calendly link naturally inside the conversation. Airtable stage updates to "Booking Link Sent". Make starts a 24-hour timer — if no booking is made, follow-up sequence begins.</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-dot">7</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">Lead books a call</div>
+            <div class="flow-step-desc">Calendly fires a webhook to Make on booking. Make updates Airtable to "Booked" and logs the call date/time. A confirmation message is sent to the lead via their original channel. Twilio fires an SMS to the client: "Call booked — [Name], [Date/Time]".</div>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-dot">8</div>
+          <div class="flow-step-content">
+            <div class="flow-step-title">If lead goes silent — follow-up fires</div>
+            <div class="flow-step-desc">If no reply for 24h: Follow-up 1 sent. 48h: Follow-up 2. 72h: Follow-up 3 (final). Each message is written by Claude using the lead's name and enquiry context. If they reply at any point, they re-enter the conversation flow. After 3 unanswered follow-ups, Airtable stage updates to "Unresponsive".</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SECTION 4 — COST BREAKDOWN
+  ══════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <h2>Full Cost Breakdown</h2>
+    </div>
+
+    <p style="margin-bottom:14px;">All costs below are per month. Figures assume one active client account running through the system. Usage-based costs are estimated at 100 leads/month.</p>
+
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th>Tool</th>
+          <th>What it does</th>
+          <th>Plan needed</th>
+          <th>Monthly cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Manychat</td>
+          <td>Instagram DMs + Facebook Lead Ads automation</td>
+          <td>Pro plan</td>
+          <td>£12/mo</td>
+        </tr>
+        <tr>
+          <td>Twilio</td>
+          <td>WhatsApp Business API + SMS client alerts</td>
+          <td>Pay-as-you-go</td>
+          <td>~£8–15/mo</td>
+        </tr>
+        <tr>
+          <td>Make</td>
+          <td>Central automation — routes all data, runs follow-ups</td>
+          <td>Core plan</td>
+          <td>£16/mo</td>
+        </tr>
+        <tr>
+          <td>Claude API</td>
+          <td>AI conversation engine — replies, qualification, follow-ups</td>
+          <td>Pay-as-you-go</td>
+          <td>~£8–12/mo</td>
+        </tr>
+        <tr>
+          <td>Airtable</td>
+          <td>Lead database, pipeline stages, dashboard data</td>
+          <td>Free tier</td>
+          <td>£0/mo</td>
+        </tr>
+        <tr>
+          <td>Calendly</td>
+          <td>Discovery call booking + webhook on booking</td>
+          <td>Free tier</td>
+          <td>£0/mo</td>
+        </tr>
+        <tr>
+          <td>SendGrid</td>
+          <td>Daily summary emails to client</td>
+          <td>Free tier (100/day)</td>
+          <td>£0/mo</td>
+        </tr>
+        <tr>
+          <td>Stripe</td>
+          <td>Subscription billing — collect client payments</td>
+          <td>Standard (% per txn)</td>
+          <td>1.4% + 20p/txn</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Total monthly running cost per client</td>
+          <td>~£44–55/mo</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div class="card-grid no-break">
+      <div class="highlight">
+        <h3>Revenue per client</h3>
+        <p>Starter: <strong>£300/mo</strong> · Growth: <strong>£400/mo</strong><br/>
+        Margin after costs: <strong>£245–356/mo per client</strong><br/>
+        At 5 clients: <strong>£1,225–1,780/mo profit</strong></p>
+      </div>
+      <div class="warning">
+        <h3>Scale note</h3>
+        <p>Make's Core plan covers up to 10,000 operations/mo. At 10+ clients you may need the Pro plan at £29/mo. Claude API costs scale linearly with lead volume — still extremely low per lead.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       PAGE BREAK
+  ══════════════════════════════════ -->
+  <div class="page-break"></div>
+
+  <!-- ══════════════════════════════════
+       SECTION 5 — WHAT TO BUY
+  ══════════════════════════════════ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <h2>What to Sign Up For &amp; Buy</h2>
+    </div>
+    <p style="margin-bottom:14px;">Sign up for these in order. Each one is needed before the next can be configured.</p>
+
+    <div class="checklist">
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">1. Anthropic Account — Claude API</div>
+          <div class="check-sub">Go to console.anthropic.com · Create account · Add payment method · Generate API key · Use model: claude-sonnet-4-6 · No fixed monthly fee — pay per token used</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">2. Make Account — Core Plan (£16/mo)</div>
+          <div class="check-sub">Go to make.com · Sign up · Subscribe to Core plan · This is your automation spine — everything connects through here</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">3. Manychat Account — Pro Plan (£12/mo)</div>
+          <div class="check-sub">Go to manychat.com · Sign up · Pro plan · Connect your (or client's) Instagram Business account and Facebook Page · Enable external webhook triggers</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">4. Twilio Account — Pay As You Go</div>
+          <div class="check-sub">Go to twilio.com · Create account · Add £20 credit to start · Apply for WhatsApp Business Sender (takes 1–3 days approval) · Note your Account SID and Auth Token</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">5. Airtable Account — Free Tier</div>
+          <div class="check-sub">Go to airtable.com · Create account · Create a new Base called "ICS — [Client Name]" · Set up tables: Leads, Conversations, Bookings · Generate API key from account settings</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">6. Calendly Account — Free Tier</div>
+          <div class="check-sub">Go to calendly.com · Create account · Set up event type "Discovery Call — 30 minutes" · Enable webhooks: go to Integrations → Webhooks → paste Make webhook URL</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">7. SendGrid Account — Free Tier</div>
+          <div class="check-sub">Go to sendgrid.com · Create account · Verify sender email domain · Generate API key · Used for daily summary emails to clients (100/day free)</div>
+        </div>
+      </div>
+      <div class="check-item">
+        <div class="check-box"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="2 6 5 9 10 3"/></svg></div>
+        <div class="check-text">
+          <div class="check-title">8. Stripe Account — Standard</div>
+          <div class="check-sub">Go to stripe.com · Create account · Set up Products for Starter (£300/mo) and Growth (£400/mo) · Create payment links to send to clients · No monthly fee — 1.4% + 20p per transaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SECTION 6 — BUILD ORDER
+  ══════════════════════════════════ -->
+  <div class="section page-break">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <h2>Build Order — Week by Week</h2>
+    </div>
+    <p style="margin-bottom:16px;">Follow this sequence exactly. Each week builds on the last — don't skip ahead.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">1</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 1</div>
+          <div class="tl-title">Core AI Conversation Flow</div>
+          <div class="tl-tasks">
+            <div class="tl-task">Sign up for all accounts listed in Section 5</div>
+            <div class="tl-task">Build the master Claude system prompt template</div>
+            <div class="tl-task">Create the Make master scenario skeleton</div>
+            <div class="tl-task">Connect Make → Claude API → test with sample message</div>
+            <div class="tl-task">Connect Airtable — lead record created on first contact</div>
+            <div class="tl-task">Test full loop: send message → AI replies → record logged</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">2</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 2</div>
+          <div class="tl-title">Channels + Booking</div>
+          <div class="tl-tasks">
+            <div class="tl-task">Connect Manychat → Make (Instagram + Facebook)</div>
+            <div class="tl-task">Connect Twilio → Make (WhatsApp inbound)</div>
+            <div class="tl-task">Connect website form webhook → Make</div>
+            <div class="tl-task">Connect Calendly webhook → Make → Airtable update</div>
+            <div class="tl-task">Set up Twilio SMS alert on booking confirmed</div>
+            <div class="tl-task">Test full booking flow end-to-end</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">3</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 3</div>
+          <div class="tl-title">Qualification + Follow-Up</div>
+          <div class="tl-tasks">
+            <div class="tl-task">Build qualification detection in Claude prompt — JSON output</div>
+            <div class="tl-task">Add Make branching logic — qualified vs not qualified</div>
+            <div class="tl-task">Build 3-message follow-up sequence with 24h/48h/72h delays</div>
+            <div class="tl-task">Test follow-up: go silent on a test lead, confirm messages fire</div>
+            <div class="tl-task">Set up Twilio SMS for qualification alert to client</div>
+          </div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-left">
+          <div class="tl-dot">4</div>
+          <div class="tl-line"></div>
+        </div>
+        <div class="tl-content">
+          <div class="tl-week">Week 4</div>
+          <div class="tl-title">Dashboard + Onboarding + First Client</div>
+          <div class="tl-tasks">
+            <div class="tl-task">Connect ICS dashboard to Airtable API for live data</div>
+            <div class="tl-task">Set up SendGrid daily summary email template</div>
+            <div class="tl-task">Duplicate master Make scenario for first client</div>
+            <div class="tl-task">Run client through ICS onboarding flow — collect config</div>
+            <div class="tl-task">Populate client's Claude system prompt from onboarding data</div>
+            <div class="tl-task">Go live — test with real leads from client's account</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════
+       SECTION 7 — QUICK REFERENCE
+  ══════════════════════════════════ -->
+  <div class="section no-break">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <h2>Quick Reference — Full Stack</h2>
+    </div>
+
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th>ICS Component</th>
+          <th>Tool</th>
+          <th>Role</th>
+          <th>Cost</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lead Capture (Instagram/FB)</td>
+          <td>Manychat</td>
+          <td>Receives DMs, fires webhook to Make</td>
+          <td class="indigo">£12/mo</td>
+        </tr>
+        <tr>
+          <td>Lead Capture (WhatsApp)</td>
+          <td>Twilio</td>
+          <td>WhatsApp Business API inbound/outbound</td>
+          <td class="indigo">~£8/mo</td>
+        </tr>
+        <tr>
+          <td>Lead Capture (Web/Ads)</td>
+          <td>Make Webhook</td>
+          <td>Catches form submissions + ad leads</td>
+          <td class="green">Included</td>
+        </tr>
+        <tr>
+          <td>Automation Spine</td>
+          <td>Make</td>
+          <td>Routes all data, runs all logic + delays</td>
+          <td class="indigo">£16/mo</td>
+        </tr>
+        <tr>
+          <td>AI Engine (all stages)</td>
+          <td>Claude API</td>
+          <td>Replies, qualifies, writes follow-ups</td>
+          <td class="indigo">~£10/mo</td>
+        </tr>
+        <tr>
+          <td>Database + CRM</td>
+          <td>Airtable</td>
+          <td>Stores all leads, stages, history</td>
+          <td class="green">Free</td>
+        </tr>
+        <tr>
+          <td>Booking</td>
+          <td>Calendly</td>
+          <td>Discovery call scheduling + webhook</td>
+          <td class="green">Free</td>
+        </tr>
+        <tr>
+          <td>Client SMS Alerts</td>
+          <td>Twilio SMS</td>
+          <td>Notifies client on qualification + booking</td>
+          <td class="green">~£2/mo</td>
+        </tr>
+        <tr>
+          <td>Daily Summary Emails</td>
+          <td>SendGrid</td>
+          <td>End-of-day report to client</td>
+          <td class="green">Free</td>
+        </tr>
+        <tr>
+          <td>Client Billing</td>
+          <td>Stripe</td>
+          <td>Monthly subscription collection</td>
+          <td class="green">1.4% + 20p</td>
+        </tr>
+        <tr>
+          <td>Client Dashboard</td>
+          <td>ICS Portal</td>
+          <td>Live view of all metrics + pipeline</td>
+          <td class="green">Already built</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Total monthly cost (per client, 100 leads)</td>
+          <td>~£48–55/mo</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- ══════════════════════════════════
+       FOOTER
+  ══════════════════════════════════ -->
+  <div class="doc-footer">
+    <div class="doc-footer-left">ICS — Inbound Conversion System · Integration Plan v1.0</div>
+    <div class="doc-footer-right">Confidential · April 2025</div>
+  </div>
+
+</div>
+
+<!-- Print button (screen only) -->
+<div style="text-align:center;padding:24px 0;display:block;" class="print-btn-wrap">
+  <button onclick="window.print()" style="font-family:'Inter',sans-serif;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;border:none;padding:13px 32px;border-radius:100px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px rgba(99,102,241,.4);">
+    Save as PDF — File → Print → Save as PDF
+  </button>
+</div>
+<style>@media print{.print-btn-wrap{display:none!important;}}</style>
+
+</body>
+</html>
